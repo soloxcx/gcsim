@@ -184,9 +184,9 @@ func (c *char) checkCoordinatedCharge() {
 		return
 	}
 
-	// TODO: frames
-	delay := 15
-	travel := 25
+	delay := 3
+	hitmark := 30
+	travel := 10
 
 	c.Core.Tasks.Add(func() {
 		ai := c.getChargeAttackInfo()
@@ -196,13 +196,13 @@ func (c *char) checkCoordinatedCharge() {
 			ai,
 			snap,
 			combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), nil, 3),
-			travel,
+			hitmark+travel,
 			c.makeA4CB(),
 		)
 	}, delay)
 
 	c.Core.Log.NewEvent("coordinated CA triggered", glog.LogCharacterEvent, c.Index()).
-		Write("expected hitmark", c.Core.F+delay+travel)
+		Write("expected hitmark", c.Core.F+delay+hitmark+travel)
 
 	c.c1(delay - 1)
 }
